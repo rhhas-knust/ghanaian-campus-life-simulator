@@ -245,6 +245,37 @@ export const STORY_PLACES: readonly StoryPlaceDef[] = [
       },
     ],
   },
+  // -------------------------------------------------------- football field
+  {
+    // The surveyors' pegs (`SURVEY_PEG_LINES` in campusLayout.ts).
+    id: 'survey-pegs',
+    at: [270, 214],
+    radius: 2.4,
+    promptLabel: 'Look at the pegs',
+    eyebrow: 'Football field',
+    title: "Surveyors' pegs",
+    action: { kind: 'inspect' },
+    readings: [
+      {
+        when: { flag: 'saw_pegs' },
+        body: ['The pegs are still there. Nobody has played on this end of the pitch all week.'],
+      },
+      {
+        when: { flag: 'read_pq_chat' },
+        title: 'Pegs on the pitch',
+        body: [
+          'A line of timber pegs runs straight across the far end of the pitch, a string between each one, red tape on every head. Another line turns the corner towards the hedge.',
+          'Stencilled on the side of one peg, half rubbed off: "CDL — PLOT 07".',
+          'There are no trenches, no pipes and no puddles. Whatever drains here, it is not rainwater.',
+        ],
+        bullets: ['Seen: survey pegs, marked "CDL — PLOT 07"'],
+        effects: [{ type: 'flag', flag: 'saw_pegs' }],
+      },
+      {
+        body: ['Timber pegs with red tape, in a line across the grass, a string between them. Somebody has been measuring.'],
+      },
+    ],
+  },
   // -------------------------------------------------------- Porter's Lodge
   {
     id: 'sign-in-book',
@@ -332,6 +363,18 @@ export const SECOND_BUZZ_CARD: StoryCard = {
   bullets: ['M03 First Lecture — started', 'Progress saved on this device'],
 };
 
+/** The end of Chapter 1 (M03): two weeks pass, and the money runs out. */
+export const CHAPTER_TWO_CARD: StoryCard = {
+  eyebrow: 'Chapter 2 · The Grind',
+  title: 'Two weeks later',
+  body: [
+    'Lectures, tutorials, a printing queue that never ends, and water at five in the morning. You learn the campus the way everyone does: by getting lost on it.',
+    "The old phone sits charging in your drawer. It never rings. Nobody asks about it.",
+    'Two weeks of jollof, data bundles and printing later, your mobile money is nearly gone.',
+  ],
+  bullets: ['M04 The Group Chat — started', 'Progress saved on this device'],
+};
+
 export const ORDINARY_NIGHT_CARD: StoryCard = {
   eyebrow: 'Night',
   title: 'Lights out',
@@ -350,6 +393,17 @@ export const NIGHTS: readonly { readonly when?: Condition; readonly card: StoryC
     when: { flag: 'm02_complete', notFlag: 'heard_buzz_again' },
     card: SECOND_BUZZ_CARD,
     effects: [{ type: 'flag', flag: 'heard_buzz_again' }],
+  },
+  {
+    when: { flag: 'm03_complete', notFlag: 'chapter_2' },
+    card: CHAPTER_TWO_CARD,
+    // Two weeks pass (this night's sleep adds the fourteenth day), and the
+    // allowance is spent: ₵40 on arrival, ₵15 left.
+    effects: [
+      { type: 'flag', flag: 'chapter_2' },
+      { type: 'days', delta: 13 },
+      { type: 'money', delta: -25 },
+    ],
   },
   { card: ORDINARY_NIGHT_CARD },
 ];

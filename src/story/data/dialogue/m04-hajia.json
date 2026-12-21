@@ -1,0 +1,73 @@
+{
+  "id": "m04-hajia",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "speaker": "hajia-zainab",
+      "text": "Ah, A-214! You ate my jollof at KB's party — I saw you take seconds. What do you need, my dear? You have the face of somebody counting coins.",
+      "effects": [{ "type": "flag", "flag": "met_hajia" }],
+      "choices": [
+        { "text": "Do you have any work going?", "next": "work" },
+        { "text": "Could you lend me something until my allowance comes?", "next": "loan" }
+      ]
+    },
+    "work": {
+      "speaker": "hajia-zainab",
+      "text": "Pots. Big ones. Four hours, seventy cedis, and you eat what is left. Wash them like your mother is watching.",
+      "choices": [
+        {
+          "text": "Deal. Show me the pots.",
+          "next": "shift",
+          "effects": [
+            { "type": "money", "delta": 70 },
+            { "type": "relationship", "who": "hajia-zainab", "delta": 5 },
+            { "type": "flag", "flag": "worked_shift" },
+            { "type": "flag", "flag": "has_week_money" }
+          ]
+        },
+        { "text": "Seventy for four hours? Make it eighty.", "next": "haggle" }
+      ]
+    },
+    "haggle": {
+      "speaker": "hajia-zainab",
+      "text": "Hmm! You bargain like a Zongo trader. Seventy-five, and you sweep the floor too.",
+      "next": "shift",
+      "effects": [
+        { "type": "money", "delta": 75 },
+        { "type": "relationship", "who": "hajia-zainab", "delta": 3 },
+        { "type": "reputation", "axis": "popularity", "delta": 1 },
+        { "type": "flag", "flag": "worked_shift" },
+        { "type": "flag", "flag": "has_week_money" }
+      ]
+    },
+    "shift": {
+      "speaker": "hajia-zainab",
+      "text": "…Four hours later. Good hands. The money is on your phone. Come back on Saturdays if you want more — students who work don't starve.",
+      "next": "nii"
+    },
+    "loan": {
+      "speaker": "hajia-zainab",
+      "text": "I can do one hundred now. At month end you bring one hundred and thirty. Small interest — it keeps us both honest.",
+      "choices": [
+        {
+          "text": "Okay. One hundred, please.",
+          "next": "lent",
+          "major": true,
+          "effects": [
+            { "type": "money", "delta": 100 },
+            { "type": "relationship", "who": "hajia-zainab", "delta": 3 },
+            { "type": "flag", "flag": "hajia_loan" },
+            { "type": "flag", "flag": "has_week_money" }
+          ]
+        },
+        { "text": "Thirty percent? I'd rather work for it.", "next": "work" }
+      ]
+    },
+    "lent": {
+      "speaker": "hajia-zainab",
+      "text": "Sent. I write everything in my book, eh — everything. Month end.",
+      "next": "nii"
+    },
+    "nii": { "speaker": "hajia-zainab", "text": "And tell your roommate Hajia asked after him. He knows why." }
+  }
+}

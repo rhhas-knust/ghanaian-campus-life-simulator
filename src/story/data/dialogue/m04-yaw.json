@@ -1,0 +1,59 @@
+{
+  "id": "m04-yaw",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "speaker": "yaw",
+      "text": "Block A. Come to stare at my pitch? Those pegs went in last week. Nobody asked the teams.",
+      "effects": [{ "type": "flag", "flag": "asked_yaw_pegs" }, { "type": "flag", "flag": "met_yaw" }],
+      "choices": [
+        { "text": "What are they for?", "next": "drainage" },
+        { "text": "Somebody stencilled \"CDL — Plot 07\" on one.", "next": "plot" },
+        {
+          "text": "Your pitch? I thought it was everybody's.",
+          "next": "whose",
+          "effects": [{ "type": "relationship", "who": "yaw", "delta": -3 }]
+        }
+      ]
+    },
+    "drainage": {
+      "speaker": "yaw",
+      "text": "\"Drainage work.\" That's what the man from Admin said. Drainage, in the dry season, at the end where it never floods.",
+      "next": "close"
+    },
+    "plot": {
+      "speaker": "yaw",
+      "text": "…Plot 07. Plots are for building, not drains. Admin told me \"drainage\". Somebody is lying, and it isn't the peg.",
+      "effects": [
+        { "type": "relationship", "who": "yaw", "delta": 8 },
+        { "type": "flag", "flag": "told_yaw_plot" }
+      ],
+      "next": "close"
+    },
+    "whose": {
+      "speaker": "yaw",
+      "text": "It's everybody's when Block A wants to play. It's mine when somebody wants to dig it up.",
+      "next": "close"
+    },
+    "close": {
+      "speaker": "yaw",
+      "text": "Inter-block match on Saturday, if your Block A boys are brave. If these pegs are still here, we play round them.",
+      "choices": [
+        {
+          "text": "We'll be there.",
+          "next": "there",
+          "effects": [
+            { "type": "relationship", "who": "yaw", "delta": 5 },
+            { "type": "flag", "flag": "accepted_block_match" }
+          ]
+        },
+        { "text": "Football's not really my thing.", "next": "notmine" }
+      ]
+    },
+    "there": { "speaker": "yaw", "text": "Good. Bring Nii — we need somebody to score against." },
+    "notmine": {
+      "speaker": "yaw",
+      "text": "Then keep your eyes open instead. Something is happening to this field."
+    }
+  }
+}

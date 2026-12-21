@@ -7,10 +7,10 @@ Seen*) is fictional too.
 Companion documents: [GAME_DESIGN.md](GAME_DESIGN.md),
 [STORYLINE.md](STORYLINE.md).
 
-**Status:** in the game so far (M01–M03): the player, Nii, Uncle Bright, Mrs. Agyeman, Kojo,
-Mr. Narh (cinematic only), Dr. Sarpong, Abiba, KB and Selasi — as recoloured
-free CC0 bodies, not the final character art in §4. Esi, Yaw and Hajia
-Zainab are design only.
+**Status:** in the game so far (M01–M04): the player, Nii, Uncle Bright, Mrs. Agyeman, Kojo,
+Mr. Narh (cinematic only), Dr. Sarpong, Abiba, KB, Selasi, Hajia Zainab and
+Yaw — as recoloured free CC0 bodies, not the final character art in §4. Esi
+is design only.
 
 ---
 

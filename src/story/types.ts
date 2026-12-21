@@ -85,7 +85,11 @@ export interface Condition {
 export type Effect =
   | { readonly type: 'flag'; readonly flag: string }
   | { readonly type: 'relationship'; readonly who: string; readonly delta: number }
-  | { readonly type: 'reputation'; readonly axis: ReputationAxis; readonly delta: number };
+  | { readonly type: 'reputation'; readonly axis: ReputationAxis; readonly delta: number }
+  /** Mobile money in whole cedis; the wallet never goes below zero. */
+  | { readonly type: 'money'; readonly delta: number }
+  /** Skips days forward, for a time jump between chapters. Never backwards. */
+  | { readonly type: 'days'; readonly delta: number };
 
 export function isProgrammeId(value: unknown): value is ProgrammeId {
   return typeof value === 'string' && value in PROGRAMMES;

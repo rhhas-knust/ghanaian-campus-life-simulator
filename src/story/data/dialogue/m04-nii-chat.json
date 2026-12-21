@@ -1,0 +1,73 @@
+{
+  "id": "m04-nii-chat",
+  "start": "open",
+  "nodes": {
+    "open": {
+      "branch": [{ "if": { "flag": "hajia_loan" }, "next": "loan" }],
+      "next": "ask"
+    },
+    "loan": {
+      "speaker": "nii",
+      "text": "Wait — Hajia's loan? Chale, {name}. Pay it back early. Don't be like me.",
+      "next": "ask"
+    },
+    "ask": {
+      "speaker": "nii",
+      "text": "You want in on Past Questions 🔥? Everybody wants in. It's ten cedis — data isn't free, my friend.",
+      "choices": [
+        {
+          "text": "Fine. Ten cedis.",
+          "next": "paid",
+          "effects": [
+            { "type": "money", "delta": -10 },
+            { "type": "relationship", "who": "nii", "delta": 3 },
+            { "type": "flag", "flag": "paid_pq" },
+            { "type": "flag", "flag": "in_pq_chat" }
+          ]
+        },
+        {
+          "text": "I'm your roommate! Add me for free.",
+          "next": "free",
+          "effects": [
+            { "type": "relationship", "who": "nii", "delta": -2 },
+            { "type": "flag", "flag": "in_pq_chat" }
+          ]
+        },
+        {
+          "text": "Who actually pays for all that data?",
+          "next": "payer",
+          "effects": [{ "type": "flag", "flag": "asked_pq_payer" }]
+        }
+      ]
+    },
+    "payer": {
+      "speaker": "nii",
+      "text": "…The data pays for itself. Sponsors. Don't worry about it. Ten cedis, or are you in for free like a big shot?",
+      "choices": [
+        {
+          "text": "Ten cedis. Here.",
+          "next": "paid",
+          "effects": [
+            { "type": "money", "delta": -10 },
+            { "type": "relationship", "who": "nii", "delta": 3 },
+            { "type": "flag", "flag": "paid_pq" },
+            { "type": "flag", "flag": "in_pq_chat" }
+          ]
+        },
+        {
+          "text": "Free. Roommate's rate.",
+          "next": "free",
+          "effects": [
+            { "type": "relationship", "who": "nii", "delta": -2 },
+            { "type": "flag", "flag": "in_pq_chat" }
+          ]
+        }
+      ]
+    },
+    "paid": {
+      "speaker": "nii",
+      "text": "Correct person! Added. Read the rules first — especially the one about questions."
+    },
+    "free": { "speaker": "nii", "text": "Roommate's rate. Okay, added. But if anybody asks, you paid." }
+  }
+}

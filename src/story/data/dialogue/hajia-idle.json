@@ -1,0 +1,25 @@
+{
+  "id": "hajia-idle",
+  "start": "fork",
+  "nodes": {
+    "fork": {
+      "branch": [
+        { "if": { "flag": "hajia_loan" }, "next": "loan" },
+        { "if": { "flag": "worked_shift" }, "next": "worked" }
+      ],
+      "next": "plain"
+    },
+    "loan": {
+      "speaker": "hajia-zainab",
+      "text": "Month end, my dear. One hundred and thirty. I never forget a number."
+    },
+    "worked": {
+      "speaker": "hajia-zainab",
+      "text": "Saturday shift is from six. The pots don't wash themselves, and neither does KB."
+    },
+    "plain": {
+      "speaker": "hajia-zainab",
+      "text": "Waakye, jollof, red-red. Everything is fresh except the gossip — that one is always hot."
+    }
+  }
+}

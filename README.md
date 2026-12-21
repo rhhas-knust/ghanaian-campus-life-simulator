@@ -19,17 +19,19 @@ the courtyard, lecture halls, library, student centre, cafeteria, hostels and
 sports fields, in first or third person, and read the signs.
 
 **Phase 2 has started with the story.** **New Story** plays a skippable
-arrival cinematic, then character creation, then three missions:
+arrival cinematic, then character creation, then four missions:
 **M01 "Akwaaba"** — sign in at the gate, collect your student ID, meet your
 roommate Nii, and climb to room A-214 to sleep — and **M02 "Kojo's Missing
 Phone"**, in which the room's previous occupant asks you to find something he
 left behind — and **M03 "First Lecture"**, in which something under your
 floor turns up, Dr. Sarpong asks the class an awkward question, and you meet
-Abiba, KB and Selasi. You can **walk into buildings**: the Block A second
+Abiba, KB and Selasi — and **M04 "The Group Chat"**, which opens Chapter 2:
+money runs short, Nii's "Past Questions 🔥" chat becomes a lifeline, and
+somebody has hammered survey pegs into the football field. You can **walk into buildings**: the Block A second
 floor (with your room and the common room), the Porter's Lodge and a lecture
 room in Lecture Hall 2. Conversations have choices that people remember, the
 phone holds your objectives and messages, and progress is saved on the
-device. After M03 the campus is free roam; Mission 4 is not built yet.
+device. After M04 the campus is free roam; Mission 5 is not built yet.
 
 **Design documents** for the full game — systems, cast and story; most of it
 not built yet: [GAME_DESIGN.md](GAME_DESIGN.md),
@@ -219,6 +221,15 @@ Story text follows [STORYLINE.md](STORYLINE.md) §2.
   when he hears "A-214") and **Selasi** with her clipboard. The phone's lock
   screen shows Kojo with someone wearing a gold stud. Who that is stays for
   later.
+- **M04 "The Group Chat"** opens **Chapter 2 · The Grind**: sleep, and two
+  weeks pass (the day count jumps) → your mobile money is down to ₵15 and
+  Mum's allowance is late → earn it back with **Hajia Zainab** on the
+  cafeteria patio: a kitchen shift (₵70, or ₵75 if you haggle) or a ₵100
+  loan she wants ₵130 back for → join Nii's **"Past Questions 🔥"** chat (₵10,
+  or free on "roommate's rate") → someone in the chat asks about pegs on the
+  football field → find the surveyors' pegs, stencilled "CDL — PLOT 07" →
+  ask **Yaw**, the Block B captain, who was told it is "drainage". Your
+  **mobile money** shows in the phone's profile.
 - **Buildings you can enter**: the stairs in the Block A court lead to the
   second floor — a corridor of numbered doors (knock on them), room A-214
   with its beds, desks, wardrobe and loose tile, and the common room. The
@@ -549,7 +560,7 @@ CI runs the same checks, and the Pages deploy does not publish if any fail.
 ### Browser smoke test
 
 `scripts/smoke-test.mjs` drives the real production build in headless
-Chromium and asserts on game state — **109 checks**: world generation, the
+Chromium and asserts on game state — **122 checks**: world generation, the
 character and furniture models loading (and the game still loading, with
 placeholders, when the model files are blocked), the
 arrival cinematic and Skip, character creation, walking, collision at the
@@ -561,8 +572,9 @@ A-214 doorway, sleeping and waking inside, leaving, and geometry being freed;
 M02 from the message to the completion card, including a reload inside the
 Porter's Lodge halfway through; M03 from the second night to the completion
 card (the tile, Kojo's charger, the timetable, Lecture Hall 2, Dr. Sarpong's
-question, Abiba, KB and Selasi); saves from the two previous releases (one
-continues into M02, one into M03); and on a
+question, Abiba, KB and Selasi); M04 from the time jump to the completion
+card (the wallet, Hajia's shift, Nii's chat, the pegs, Yaw); saves from the
+three previous releases (continuing into M02, M03 and M04); and on a
 phone-sized touch screen the story start, the joystick, the swipe fix,
 vertical look, the camera button and entering Block A with INTERACT.
 
@@ -649,9 +661,13 @@ Deliberate Phase 1 boundaries:
   commissioned art: two bodies recoloured for everyone, no faces to speak of,
   no appearance picker, and the man's body wears shorts. Nii's bed is no longer
   orange — the kit's two beds have the same blue bedding.
-- **M01, M02 and M03 are playable.** After them the campus is free roam
-  until Mission 4 is built. Abiba's study circle and Selasi's volunteers are
-  mentioned but not playable yet (they are side stories S03 and later).
+- **M01 to M04 are playable.** After them the campus is free roam until
+  Mission 5 is built. Abiba's study circle, Selasi's volunteers, Hajia's
+  Saturday shifts and Yaw's inter-block match are mentioned but not playable
+  yet (side stories S02–S04 and later).
+- **Money is a number, not an economy yet.** The wallet goes up and down
+  with story choices; there is nothing to buy, and Hajia's loan is not yet
+  collected.
 - **Three interiors**: the Block A second floor, the Porter's Lodge and one
   room of Lecture Hall 2. The
   other doors in Block A are closed; the other buildings cannot be entered

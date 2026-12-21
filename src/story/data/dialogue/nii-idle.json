@@ -4,12 +4,22 @@
   "nodes": {
     "fork": {
       "branch": [
+        { "if": { "flag": "in_pq_chat" }, "next": "chat" },
+        { "if": { "flag": "chapter_2" }, "next": "grind" },
         { "if": { "flag": "m03_complete" }, "next": "m03" },
         { "if": { "flag": "took_nii_screwdriver" }, "next": "took" },
         { "if": { "flag": "m02_complete" }, "next": "done" },
         { "if": { "flag": "m01_complete" }, "next": "day" }
       ],
       "next": "rest"
+    },
+    "chat": {
+      "speaker": "nii",
+      "text": "New file in the chat tonight. Don't ask where it came from. Just say thank you."
+    },
+    "grind": {
+      "speaker": "nii",
+      "text": "Two weeks in and you already look like a Level 200. Tired, broke and wise."
     },
     "m03": {
       "speaker": "nii",

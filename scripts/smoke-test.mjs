@@ -509,9 +509,69 @@ async function converse(target, picks) {
   await waitForPhase(page, 'playing');
   story = await debug(() => window.__campusDebug.getStory());
   check(
-    'M03 completes into free roam, with Abiba, KB and Selasi met',
-    story.missionId === null && ['m03_complete', 'met_abiba', 'met_kb', 'met_selasi', 'found_kojo_phone'].every((flag) => story.flags.includes(flag)),
+    'M03 completes into M04, with Abiba, KB and Selasi met',
+    story.missionId === 'm04' && ['m03_complete', 'met_abiba', 'met_kb', 'met_selasi', 'found_kojo_phone'].every((flag) => story.flags.includes(flag)),
     story.objective,
+  );
+
+  // ------------------------------------------------------------ M04
+  const dayBefore = story.day;
+  await debug(({ x, z }) => window.__campusDebug.teleport(x, z, 0), { x: sx, z: sz });
+  await goThrough(page, 'entrance:hostel-a', 'hostel-a-2f');
+  await use([10.4, 4.6], -90, 'place:bed-a214');
+  check('M04: sleeping opens Chapter 2, two weeks later', /Chapter 2/.test(await (async () => {
+    await waitForPhase(page, 'reading');
+    return (await page.textContent('#info-eyebrow')) ?? '';
+  })()));
+  await page.click('#info-close');
+  await waitForPhase(page, 'playing');
+  story = await debug(() => window.__campusDebug.getStory());
+  check('M04: two weeks pass and the money runs low', story.day === dayBefore + 14 && story.money === 15, `day ${dayBefore} -> ${story.day}, ₵${story.money}`);
+  await page.keyboard.press('Tab');
+  await waitForPhase(page, 'phone');
+  await page.click('.phone-thread.is-unread');
+  await page.keyboard.press('Tab');
+  await waitForPhase(page, 'playing');
+  story = await debug(() => window.__campusDebug.getStory());
+  check('M04: the late allowance sends you to Hajia Zainab', story.step === 3 && /Hajia/.test(story.objective), story.objective);
+
+  await debug(() => window.__campusDebug.teleport(-14, -1.8, 0));
+  await goThrough(page, 'exit:hostel-a-2f:hostel-a', 'campus');
+  check('M04: Hajia Zainab is on the cafeteria patio', await use(at(1641, 561), -90, 'npc:hajia-zainab'));
+  await converse(page, ['1', '1']);
+  story = await debug(() => window.__campusDebug.getStory());
+  check('M04: a kitchen shift pays ₵70', story.money === 85 && story.flags.includes('worked_shift'), `₵${story.money}`);
+
+  await debug(({ x, z }) => window.__campusDebug.teleport(x, z, 0), { x: sx, z: sz });
+  await goThrough(page, 'entrance:hostel-a', 'hostel-a-2f');
+  check('M04: Nii runs the Past Questions chat', await use([17.0, 2.6], -90, 'npc:nii'));
+  await converse(page, ['1']);
+  story = await debug(() => window.__campusDebug.getStory());
+  check('M04: paying ₵10 gets you into the chat', story.money === 75 && story.flags.includes('in_pq_chat'), `₵${story.money}`);
+  await page.keyboard.press('Tab');
+  await waitForPhase(page, 'phone');
+  await page.click('.phone-thread.is-unread');
+  check('M04: the chat mentions pegs on the field', /pegs on the football field/.test((await page.textContent('#phone-page')) ?? ''));
+  await page.keyboard.press('Tab');
+  await waitForPhase(page, 'playing');
+
+  await debug(() => window.__campusDebug.teleport(-14, -1.8, 0));
+  await goThrough(page, 'exit:hostel-a-2f:hostel-a', 'campus');
+  {
+    const focused = await use(at(281, 214), 90, 'place:survey-pegs');
+    const title = await readCard();
+    check('M04: the pegs are marked "CDL — Plot 07"', focused && /Pegs on the pitch/.test(title), `focused ${focused}, card "${title}"`);
+  }
+  check('M04: Yaw is on the field', await use(at(304, 222), 90, 'npc:yaw'));
+  await converse(page, ['2', '1']);
+  check('M04: asking Yaw shows the completion card', (await waitForPhase(page, 'reading')) && /Group Chat/.test((await page.textContent('#info-title')) ?? ''));
+  await page.click('#info-close');
+  await waitForPhase(page, 'playing');
+  story = await debug(() => window.__campusDebug.getStory());
+  check(
+    'M04 completes into free roam, with the plot number shared with Yaw',
+    story.missionId === null && story.flags.includes('m04_complete') && story.flags.includes('told_yaw_plot') && story.relationships.yaw === -2,
+    `${story.objective} · yaw ${story.relationships.yaw}`,
   );
 
   await page.keyboard.press('Escape');
@@ -595,6 +655,46 @@ async function converse(target, picks) {
   await waitForPhase(mpg, 'dialogue');
   check("and Nii no longer offers to charge Kojo's returned phone", !/Old Tecno/.test((await mpg.textContent('#dialogue-text')) ?? ''), (await mpg.textContent('#dialogue-text')) ?? '');
   await m02Save.close();
+}
+
+// A save from the M03 release: M03 finished, free roam, and no wallet in the
+// save at all. It must pick up M04, and a night later have ₵15 like everyone.
+{
+  const m03Save = await browser.newContext({ viewport: { width: 960, height: 540 } });
+  await m03Save.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem(
+        'gcls.story.v1',
+        JSON.stringify({
+          version: 1,
+          profile: { name: 'Esi', address: 'she', programme: 'communication', home: 'coastal' },
+          flags: ['signed_in', 'has_student_id', 'met_nii', 'joined_group_chat', 'read_group_chat', 'slept_day_1', 'm01_complete', 'read_bright_message', 'm02_met_kojo', 'found_charger', 'knows_lost_property', 'bright_opened_drawer', 'has_kojo_handset', 'returned_kojo_phone', 'phone_decision', 'm02_complete', 'heard_buzz_again', 'has_screwdriver', 'found_kojo_phone', 'kojo_phone_charging', 'read_timetable', 'attended_lecture', 'met_abiba', 'met_kb', 'met_selasi', 'm03_complete'],
+          relationships: { 'uncle-bright': 15, nii: 35, kojo: 20, sarpong: 5, abiba: 10, kb: 20, selasi: 15 },
+          reputation: { integrity: 60, popularity: 12, academic: 52 },
+          day: 3,
+          minutes: 900,
+          missionId: null,
+          position: { location: 'hostel-a-2f', x: 10.4, z: 4.6, yawDegrees: -90 },
+        }),
+      );
+      sessionStorage.setItem('seeded', '1');
+    }
+  });
+  const spg = await m03Save.newPage();
+  const m03Errors = [];
+  spg.on('pageerror', (e) => m03Errors.push(e.message));
+  await spg.goto(BASE + '?debug=1', { waitUntil: 'load' });
+  await spg.waitForSelector('#start-screen:not([hidden])', { timeout: 90000 });
+  await spg.click('#start-button');
+  await waitForPhase(spg, 'playing');
+  let story = await spg.evaluate(() => window.__campusDebug.getStory());
+  const resumed = story?.missionId === 'm04' && story.step === 1 && story.money === 40;
+  await waitForFocus(spg, 'place:bed-a214');
+  await spg.keyboard.press('e');
+  await waitForPhase(spg, 'reading');
+  story = await spg.evaluate(() => window.__campusDebug.getStory());
+  check('a save from the M03 release continues into M04, with ₵15 after the time jump', resumed && story.money === 15 && story.flags.includes('chapter_2') && m03Errors.length === 0, `${story.missionId}, ₵${story.money}`);
+  await m03Save.close();
 }
 
 // ======================================================= missing models

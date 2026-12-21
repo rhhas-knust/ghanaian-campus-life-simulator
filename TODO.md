@@ -166,7 +166,29 @@ Verified in headless Chromium (SwiftShader); not on a real phone.
       is hers whatever the player studies
 - [ ] Owner check: the party is "this afternoon" rather than in the evening,
       because the sky does not change with the clock yet
-- [ ] Mission 4 "The Group Chat"
+- [x] Mission 4 "The Group Chat" — see below
+
+## Phase 2 — M04 "The Group Chat"
+
+Verified in headless Chromium (SwiftShader); not on a real phone.
+
+- [x] Chapter 2 card, two-week time jump, wallet down to ₵15 — smoke test
+- [x] Hajia Zainab: shift (smoke test), haggled shift and loan (scripted
+      run); she remembers the loan
+- [x] Nii's chat: paying (smoke test) and "roommate's rate" after asking who
+      pays for the data (scripted run); Nii warns you about Hajia's loan
+- [x] Survey pegs on the field ("CDL — PLOT 07") and Yaw — smoke test and
+      screenshots; the pegs add no draw call (campus still 38 batches)
+- [x] Saves from the M03 release (no wallet) start M04 with ₵40 and reach
+      ₵15 after the time jump — smoke test
+- [ ] **Play M04 on a real Android phone**
+- [ ] Owner check: the jump is exactly two weeks (day count +14); money
+      starts at ₵40 on arrival; Hajia's loan is ₵100 for ₵130 at month end
+- [ ] Owner check: "CDL" on the pegs is Crestline Developments, the company
+      behind the deal (CHARACTER_BIBLE.md) — nobody says so yet
+- [ ] Later: spending money (food, data, printing), and Hajia collecting
+      her loan
+- [ ] Mission 5 "First Byline"
 
 ## Next, within Phase 1 scope
 

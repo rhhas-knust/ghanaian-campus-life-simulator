@@ -27,6 +27,7 @@ import { buildGround } from './Ground';
 import { buildProps } from './Props';
 import { SignAtlas, type LabelStyle } from './SignAtlas';
 import { buildSignage, signLabels } from './Signage';
+import { buildSurveyPegs } from './SurveyPegs';
 import { buildVegetation } from './Vegetation';
 import type { WorldBuildContext, WorldSink } from './context';
 
@@ -91,6 +92,7 @@ export function buildWorld(quality: QualityPreset, materials: MaterialLibrary): 
   buildEntrance(context);
   buildBuildings(context);
   buildProps(context);
+  buildSurveyPegs(context);
   buildSignage(context);
   // Last: reads the collider list above to keep scattered trees clear.
   buildVegetation(context, colliders);

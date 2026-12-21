@@ -7,8 +7,8 @@ The main story, its structure, choices and endings. Characters are defined in
 (dialogue, flags, relationships, reputation, time) are specified in
 [GAME_DESIGN.md](GAME_DESIGN.md).
 
-**Status:** M00–M03 are built and playable (README.md, "The story so far");
-everything from M04 on is design. Dialogue is written mission by mission, in
+**Status:** M00–M04 are built and playable (README.md, "The story so far");
+everything from M05 on is design. Dialogue is written mission by mission, in
 `src/story/data/dialogue/`.
 
 **Fiction notice:** UCIS University (*Until Christ is Seen*), Crestline
@@ -212,6 +212,49 @@ Abiba's, KB's, Selasi's, Dr. Sarpong's and Nii's standing; free roam.
 does not follow the clock yet. Three background classmates (Kwesi, Efua,
 Delali) wait in the lecture room and then turn up at the party; they have no
 lines.
+
+### M04 — The Group Chat
+
+**Chapter 2 opens.** Sleeping after M03 skips two weeks (the day count jumps
+by fourteen). Teaches money, the group chat that drives Chapter 3, and the
+first look at the land deal. Uses A-214, the common room, the cafeteria
+patio and the football field.
+
+| Step | Objective | Where |
+| --- | --- | --- |
+| 1 | Sleep: the **Chapter 2 · The Grind** card. Two weeks of lectures, printing and data; the old phone never rings | A-214 (night card) |
+| 2 | Read the phone: Mobile Money says ₵15; Mum says the allowance is late — and not to borrow from anybody | Phone |
+| 3 | Earn enough for the week: **Hajia Zainab** on the cafeteria patio | Cafeteria |
+| 4 | Get added to Nii's **"Past Questions 🔥"** | Common room |
+| 5 | Read the chat: past papers, a joke about who pays for the data ("Next question."), and *"why are there men putting pegs on the football field??"* | Phone |
+| 6 | Look at the pegs: a string line across the west end of the pitch, one peg stencilled **"CDL — PLOT 07"** | Football field |
+| 7 | Ask **Yaw**, the Block B captain, who was told it is "drainage" | Football field |
+
+**Choices and what they change.** The wallet starts at ₵40 on arrival and
+the time jump leaves ₵15.
+
+| Moment | Options | Effect |
+| --- | --- | --- |
+| Hajia | A kitchen shift / haggle for more / a loan | +₵70, Hajia +5, `worked_shift` / +₵75, Hajia +3, Popularity +1 / *(major)* +₵100 owed back as ₵130 at month end, Hajia +3, `hajia_loan` |
+| Nii's chat | Pay ₵10 / "roommate's rate" / "who pays for the data?" first | −₵10, Nii +3, `paid_pq` / Nii −2 / `asked_pq_payer`, then pay or not |
+| Yaw | "What are they for?" / tell him about "Plot 07" / "your pitch?" | — / Yaw +8, `told_yaw_plot` / Yaw −3; then accept Saturday's inter-block match (Yaw +5, `accepted_block_match`, S04) or not |
+
+If the player took Hajia's loan, Nii notices — *"Pay it back early. Don't be
+like me"* — the first hint of his own debt to her (CHARACTER_BIBLE.md).
+
+**The clues, kept small.** "CDL" is Crestline Developments; nobody says so.
+"Who pays for the data?" is the chat's mystery payer (S01), and Nii's
+"Next question." is all the answer there is. Yaw has been told "drainage" by
+someone from Admin.
+
+**Outcome:** `chapter_2`, `has_week_money`, `in_pq_chat`, `read_pq_chat`,
+`saw_pegs`, `asked_yaw_pegs`, `met_yaw`, `m04_complete`; a completion card
+shows Hajia's, Nii's and Yaw's standing; free roam.
+
+**Adaptations.** Money is a single wallet value for now: it changes with
+story choices and shows in the phone, but nothing can be bought, and Hajia's
+loan is not collected yet (S02 and stage F). The pegs are permanent campus
+scenery, because the arrival cinematic already shows them going in.
 
 ---
 

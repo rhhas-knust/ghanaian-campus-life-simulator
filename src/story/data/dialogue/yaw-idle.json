@@ -1,0 +1,16 @@
+{
+  "id": "yaw-idle",
+  "start": "fork",
+  "nodes": {
+    "fork": {
+      "branch": [
+        { "if": { "flag": "accepted_block_match" }, "next": "match" },
+        { "if": { "flag": "asked_yaw_pegs" }, "next": "pegs" }
+      ],
+      "next": "plain"
+    },
+    "match": { "speaker": "yaw", "text": "Saturday. Block A against Block B. Tell Nii to stretch." },
+    "pegs": { "speaker": "yaw", "text": "Still pegs. Still no drains." },
+    "plain": { "speaker": "yaw", "text": "Block A on my pitch? Training is for Block B this hour." }
+  }
+}

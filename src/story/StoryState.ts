@@ -45,6 +45,8 @@ export interface SaveData {
   readonly reputation: Readonly<Record<ReputationAxis, number>>;
   readonly day: number;
   readonly minutes: number;
+  /** Absent in saves from before M04; those start with `startingMoney`. */
+  readonly money: number;
   readonly missionId: string | null;
   readonly position: SavedPosition | null;
 }
@@ -63,6 +65,7 @@ export class StoryState {
   private minutesOfDay: number = STORY_SETTINGS.dayOneStartMinutes;
   /** Fractional game minutes not yet added to the clock. */
   private pendingMinutes = 0;
+  private wallet: number = STORY_SETTINGS.startingMoney;
 
   missionId: string | null;
   position: SavedPosition | null = null;
@@ -136,7 +139,18 @@ export class StoryState {
       case 'reputation':
         this.reputation[effect.axis] = clamp(this.reputation[effect.axis] + effect.delta, 0, 100);
         break;
+      case 'money':
+        this.wallet = Math.max(0, this.wallet + effect.delta);
+        break;
+      case 'days':
+        this.dayNumber += Math.max(0, effect.delta);
+        break;
     }
+  }
+
+  /** Mobile money, in whole cedis. */
+  get money(): number {
+    return this.wallet;
   }
 
   // ------------------------------------------------------------------ clock
@@ -177,6 +191,7 @@ export class StoryState {
       reputation: { ...this.reputation },
       day: this.dayNumber,
       minutes: this.minutesOfDay,
+      money: this.wallet,
       missionId: this.missionId,
       position: this.position,
     };
@@ -239,6 +254,9 @@ export class StoryState {
     }
     if (isFiniteNumber(raw.minutes)) {
       state.minutesOfDay = clamp(Math.floor(raw.minutes), 0, 24 * 60 - 1);
+    }
+    if (isFiniteNumber(raw.money)) {
+      state.wallet = Math.max(0, Math.floor(raw.money));
     }
     const position = raw.position;
     if (isRecord(position) && isFiniteNumber(position.x) && isFiniteNumber(position.z) && isFiniteNumber(position.yawDegrees)) {

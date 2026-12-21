@@ -204,7 +204,7 @@ export const MISSIONS: readonly MissionDef[] = [
         target: { at: [1226, 606] },
       },
     ],
-    next: null,
+    next: 'm04',
     completion: {
       title: 'First Lecture',
       body: [
@@ -212,7 +212,61 @@ export const MISSIONS: readonly MissionDef[] = [
         'The old phone is charging in A-214. Its lock screen keeps showing Kojo with his arm round a man with a gold stud in one ear.',
       ],
       people: ['abiba', 'kb', 'selasi', 'sarpong', 'nii'],
-      next: 'Free roam. Mission 4 is still being written — explore, or sleep in A-214 to end the day.',
+      next: 'Next: M04 The Group Chat. Sleep in A-214 — Chapter 2 starts two weeks later.',
+    },
+  },
+  {
+    // "The Group Chat" — STORYLINE.md §8, M04. Chapter 2 opens: money runs
+    // short, Nii's chat becomes a lifeline, and the pegs on the field.
+    id: 'm04',
+    code: 'M04',
+    title: 'The Group Chat',
+    steps: [
+      {
+        objective: 'Sleep in A-214 to end the day',
+        doneWhen: 'chapter_2',
+        target: { location: 'hostel-a-2f', at: [11.2, 4.9] },
+      },
+      {
+        objective: 'Check your phone — something about money',
+        doneWhen: 'read_allowance',
+        target: null,
+      },
+      {
+        objective: 'Earn enough for the week — Hajia Zainab at the Cafeteria might have work',
+        doneWhen: 'has_week_money',
+        target: { at: [1651, 561] },
+      },
+      {
+        objective: "Ask Nii to add you to the \"Past Questions 🔥\" chat",
+        doneWhen: 'in_pq_chat',
+        target: { location: 'hostel-a-2f', at: [18.4, 2.6] },
+      },
+      {
+        objective: 'Read the Past Questions 🔥 chat',
+        doneWhen: 'read_pq_chat',
+        target: null,
+      },
+      {
+        objective: 'Go and see what is happening on the football field',
+        doneWhen: 'saw_pegs',
+        target: { at: [270, 214] },
+      },
+      {
+        objective: 'Ask Yaw what the pegs are for',
+        doneWhen: 'asked_yaw_pegs',
+        target: { at: [292, 222] },
+      },
+    ],
+    next: null,
+    completion: {
+      title: 'The Group Chat',
+      body: [
+        "Money for the week, a seat in the campus's busiest chat, and a line of pegs nobody can explain.",
+        '"CDL — Plot 07." Not drainage. Somebody is measuring the field for something.',
+      ],
+      people: ['hajia-zainab', 'nii', 'yaw'],
+      next: 'Free roam. Mission 5 is still being written — explore, or sleep in A-214 to end the day.',
     },
   },
 ];
