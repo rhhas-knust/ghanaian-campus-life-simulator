@@ -846,6 +846,24 @@ export const PATIO_UMBRELLAS: readonly PlanPoint[] = [
   [1628, 585], [1675, 585], [1628, 632], [1675, 632], [1628, 678], [1675, 678],
 ];
 
+/**
+ * Surveyors' pegs at the far (west) end of the football field: timber stakes
+ * with red tape, joined by a string line. The arrival cinematic already shows
+ * someone hammering them in, so they are part of the campus from the start;
+ * M04 is when somebody finally asks what they are for.
+ */
+export interface PegLineDef {
+  readonly from: PlanPoint;
+  readonly to: PlanPoint;
+  /** Pegs along the line, both ends included. */
+  readonly count: number;
+}
+
+export const SURVEY_PEG_LINES: readonly PegLineDef[] = [
+  { from: [270, 130], to: [270, 306], count: 11 },
+  { from: [270, 130], to: [336, 130], count: 5 },
+];
+
 // ===========================================================================
 // 8. Signage — the interactive objects
 // ===========================================================================

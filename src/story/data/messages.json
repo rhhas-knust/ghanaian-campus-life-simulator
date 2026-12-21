@@ -108,6 +108,62 @@
           "text": "{programme} courses begin next week. Timetables are on the SRC notice board."
         }
       ]
+    },
+    {
+      "id": "allowance",
+      "title": "Mobile Money 💸",
+      "unlockedBy": "chapter_2",
+      "readFlag": "read_allowance",
+      "messages": [
+        {
+          "from": "Mobile Money",
+          "text": "Your balance is GHS 15.00. Data bundle expires in 2 days."
+        },
+        {
+          "from": "Mum",
+          "text": "{name}, this month's allowance will be late. Your father's contract still hasn't paid. Manage small, I'm sorry 🙏🏾"
+        },
+        {
+          "from": "Mum",
+          "text": "And don't borrow from anybody! Interest will chop you."
+        }
+      ]
+    },
+    {
+      "id": "pq-chat",
+      "title": "Past Questions 🔥",
+      "unlockedBy": "in_pq_chat",
+      "readFlag": "read_pq_chat",
+      "messages": [
+        {
+          "from": "Nii (admin)",
+          "text": "Welcome {name} 🔥 Rules: no screenshots, no forwarding, no questions about the data 🤐"
+        },
+        {
+          "from": "Kwesi (A-108)",
+          "text": "Anybody get CALC 101 midsem 2022?"
+        },
+        {
+          "from": "Nii (admin)",
+          "text": "📎 CALC101_midsem_2022.pdf"
+        },
+        {
+          "from": "Efua (A-301)",
+          "text": "Nii you're a legend. Who pays for all this data though 😂"
+        },
+        {
+          "from": "Nii (admin)",
+          "text": "Next question."
+        },
+        {
+          "from": "Delali",
+          "text": "Off topic but why are there men putting pegs on the football field?? 👀"
+        },
+        {
+          "from": "Kwesi (A-108)",
+          "text": "Drainage, they said. In the dry season 🤔"
+        }
+      ]
     }
   ]
 }

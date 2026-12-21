@@ -1237,6 +1237,7 @@ export class Game {
         { label: 'Programme', value: `${PROGRAMMES[story.profile.programme]} · Level 100` },
         { label: 'Home', value: HOMES[story.profile.home] },
         { label: 'Room', value: story.hasFlag('has_student_id') ? 'Hastech Block A · A-214' : 'Not assigned yet' },
+        { label: 'Mobile money', value: `₵${story.money.toFixed(2)}` },
       ],
       reputation: axes.map((axis) => ({ label: REPUTATION_LABELS[axis], value: story.reputationValue(axis) })),
       people: CAST.filter((member) => story.hasFlag(`met:${member.id}`)).map((member) => ({
@@ -1355,6 +1356,7 @@ export class Game {
           step: objective.step,
           day: story.day,
           clock: formatClock(story.minutes),
+          money: story.money,
           flags: [...story.flagList],
           relationships: Object.fromEntries(CAST.map((member) => [member.id, story.relationship(member.id)])),
         };

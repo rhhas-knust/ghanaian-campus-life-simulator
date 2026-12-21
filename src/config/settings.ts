@@ -200,6 +200,8 @@ export const STORY_SETTINGS = {
   dayOneStartMinutes: 7 * 60 + 30,
   /** Every later day starts here, after sleeping. */
   wakeMinutes: 7 * 60,
+  /** Mobile money on arrival, in cedis: what is left of the first allowance. */
+  startingMoney: 40,
   /** NPCs stop talking and turn back once the player walks this far away. */
   talkRadius: 3.2,
 } as const;

@@ -189,6 +189,9 @@ function parseEffects(raw: unknown, fail: (message: string) => never, nodeId: st
       if (effect.type === 'reputation' && isReputationAxis(effect.axis) && typeof effect.delta === 'number') {
         return { type: 'reputation', axis: effect.axis, delta: effect.delta };
       }
+      if ((effect.type === 'money' || effect.type === 'days') && typeof effect.delta === 'number' && Number.isInteger(effect.delta)) {
+        return { type: effect.type, delta: effect.delta };
+      }
     }
     return fail(`bad effect in node "${nodeId}": ${JSON.stringify(effect)}`);
   });

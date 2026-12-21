@@ -56,6 +56,8 @@ export interface CampusDebugApi {
     step: number;
     day: number;
     clock: string;
+    /** Mobile money, whole cedis. */
+    money: number;
     flags: string[];
     relationships: Record<string, number>;
   } | null;

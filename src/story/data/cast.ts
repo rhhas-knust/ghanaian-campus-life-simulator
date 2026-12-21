@@ -110,8 +110,9 @@ export const CAST: readonly CastMember[] = [
     talks: [
       { dialogue: 'm01-nii', when: { flag: 'has_student_id', notFlag: 'met_nii' } },
       { dialogue: 'nii-early', when: { notFlag: 'met_nii' } },
-      // M03 first: its conditions imply M02 is over, so M02's conversations
-      // below can never shadow them.
+      // Later missions first: their conditions imply the earlier missions are
+      // over, so an earlier conversation left open can never shadow them.
+      { dialogue: 'm04-nii-chat', when: { flag: 'has_week_money', notFlag: 'in_pq_chat' } },
       { dialogue: 'm03-nii-phone', when: { flag: 'found_kojo_phone', notFlag: 'kojo_phone_charging' } },
       { dialogue: 'm03-nii-screwdriver', when: { flag: 'heard_buzz_again', notFlag: 'has_screwdriver' } },
       // Returning the phone to Kojo also sets `phone_decision`, so this one
@@ -201,6 +202,37 @@ export const CAST: readonly CastMember[] = [
       { dialogue: 'm03-selasi', when: { flag: 'met_kb', notFlag: 'met_selasi' } },
       { dialogue: 'selasi-early', when: { notFlag: 'met_selasi' } },
       { dialogue: 'selasi-idle' },
+    ],
+  },
+  // ------------------------------------------------------------------ M04
+  {
+    id: 'hajia-zainab',
+    name: 'Hajia Zainab Adamu',
+    role: 'Cafeteria owner',
+    accent: '#b8327a',
+    initialAttitude: 20,
+    // Bright printed dress and matching headwrap (the hair role), magenta.
+    figure: { body: 'woman', skin: 0x4a2f1f, hair: 0xb8327a, top: 0xc94a8a, bottom: 0x7a2a55, shoes: 0x2b1d16, height: 1.66 },
+    // On the cafeteria patio between the umbrellas, from Chapter 2.
+    posts: [{ when: { flag: 'chapter_2' }, at: [1651, 561], yawDegrees: 90 }],
+    talks: [
+      { dialogue: 'm04-hajia', when: { flag: 'read_allowance', notFlag: 'has_week_money' } },
+      { dialogue: 'hajia-idle' },
+    ],
+  },
+  {
+    id: 'yaw',
+    name: 'Yaw Frimpong',
+    role: 'Block B captain · Sport Science',
+    accent: '#c0392b',
+    initialAttitude: -15,
+    // Team tracksuit in his team's red.
+    figure: { skin: 0x553522, hair: 0x120d0a, top: 0xc0392b, bottom: 0x2a2d33, shoes: 0xf2f0ea, height: 1.8 },
+    // On the football field, looking at the pegs, from Chapter 2.
+    posts: [{ when: { flag: 'chapter_2' }, at: [292, 222], yawDegrees: 90 }],
+    talks: [
+      { dialogue: 'm04-yaw', when: { flag: 'saw_pegs', notFlag: 'asked_yaw_pegs' } },
+      { dialogue: 'yaw-idle' },
     ],
   },
   // Classmates: background only, so they have no conversations (and therefore
