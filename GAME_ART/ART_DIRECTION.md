@@ -66,6 +66,11 @@ round pause button top-left; the joystick bottom-left; a large round INTERACT
 button with a hand icon bottom-right; a pause menu with a green patterned
 border.
 
+**Survey pegs** (M04) at the west end of the football pitch: timber stakes
+with a band of red tape, a white string line between them — the
+road-marking white, barrier red and bench timber already on campus, so they
+batch with existing materials.
+
 ### Interiors
 
 There are no interior concept sheets yet, so the interiors follow the

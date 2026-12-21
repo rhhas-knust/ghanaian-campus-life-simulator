@@ -94,7 +94,17 @@ At the owner's request ("move up to the next").
 - **New cast:** Dr. Afua Sarpong, Abiba Fuseini, KB, Selasi Kumah, and three
   background classmates who move from the lecture to KB's party.
 
-Still open: Mission 4 onwards, more interiors, and the rigged characters of
+### Mission 4 — built
+At the owner's request ("let's go").
+- **M04 "The Group Chat"** (STORYLINE.md §2) opens Chapter 2 with a
+  two-week time jump: the late allowance, Hajia Zainab's kitchen shift or
+  loan, Nii's "Past Questions 🔥" chat, the survey pegs and Yaw.
+- **A mobile-money wallet:** saved, shown in the phone, changed by `money`
+  effects. Nothing to spend it on yet — that is stage F.
+- **Survey pegs** on the football field, as campus scenery.
+- **New cast:** Hajia Zainab and Yaw Frimpong.
+
+Still open: Mission 5 onwards, more interiors, and the rigged characters of
 stage D.
 
 ### Free model trial — built, awaiting the owner's verdict

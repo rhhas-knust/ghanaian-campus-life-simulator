@@ -10,11 +10,11 @@ TypeScript + Vite, deployed as a static site to GitHub Pages.
 
 **Phase 1 is a walkable campus; Phase 2 has started with the story only** —
 game state, dialogue, the arrival cinematic, character creation, missions
-M01–M03, and the interior system with three interiors (Block A's second
+M01–M04 (with a mobile-money wallet), and the interior system with three interiors (Block A's second
 floor, the Porter's Lodge, a room in Lecture Hall 2), because the owner asked
 for them (GAME_DESIGN.md §12, stages A–C and C+). The owner also asked for a **trial of free CC0 models**:
 rigged, animated characters for the player and cast, and KayKit furniture in
-Block A (README "Free model trial"). Do not start Mission 4, more interiors,
+Block A (README "Free model trial"). Do not start Mission 5, more interiors,
 models for buildings or the campus, or the rest of Phase 2 and later work
 (crowds, life systems, a backend) unless you have been asked to. The
 phases are in [PROJECT_PHASES.md](PROJECT_PHASES.md).
@@ -97,6 +97,8 @@ it with a glTF loader.
 | Add or change an interior, or the door into it | `src/config/interiors.ts` (local metres; `ENTRANCES` in plan pixels) |
 | Add a piece of furniture | `PropKind` in `interiors.ts` + a case in `src/world/interiors/furniture.ts` |
 | Add something to inspect (bed, wardrobe, cabinet) | `src/story/data/places.ts` |
+| Change what a night's sleep shows (chapter cards, time jumps) | `NIGHTS` in `src/story/data/places.ts` |
+| Give or take money | a `{ "type": "money", "delta": … }` effect in a conversation or place |
 | Swap which kit piece draws a prop, or its scale | `src/config/furnitureModels.ts` |
 | Change a character's body or colours | `figure` in `src/story/data/cast.ts` |
 | Rebuild the CC0 model files | `scripts/assets/build_models.py` (see `scripts/assets/README.md`) |
@@ -158,7 +160,7 @@ that consumes it, rather than special-casing inside an existing one.
 ```bash
 npm run verify
 npm run preview &
-npm run test:smoke   # 109 checks; needs playwright, see README
+npm run test:smoke   # 122 checks; needs playwright, see README
 # then actually walk around — in both camera modes
 ```
 
